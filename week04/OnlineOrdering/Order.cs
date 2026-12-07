@@ -1,51 +1,51 @@
-using System.Collections.Generic;
+    using System.Collections.Generic;
 
-public class Order
-{
-    private List<Product> _products;
-    private Customer _customer;
-
-    public Order(List<Product> products, Customer customer)
+    public class Order
     {
-        _products = products;
-        _customer = customer;
-    }
+        private List<Product> _products;
+        private Customer _customer;
 
-    public double GetTotalCost()
-    {
-        double total = 0;
-
-        foreach (Product product in _products)
+        public Order(List<Product> products, Customer customer)
         {
-            total += product.GetTotalCost();
+            _products = products;
+            _customer = customer;
         }
 
-        if (_customer.IsInUSA())
+        public double GetTotalCost()
         {
-            total += 5;
+            double total = 0;
+
+            foreach (Product product in _products)
+            {
+                total += product.GetTotalCost();
+            }
+
+            if (_customer.IsInUSA())
+            {
+                total += 5;
+            }
+            else
+            {
+                total += 35;
+            }
+
+            return total;
         }
-        else
+
+        public string GetPackingLabel()
         {
-            total += 35;
+            string label = "Packing Label:\n";
+
+            foreach (Product product in _products)
+            {
+                label += $"{product.GetName()} - {product.GetProductId()}\n";
+            }
+
+            return label;
         }
 
-        return total;
-    }
-
-    public string GetPackingLabel()
-    {
-        string label = "Packing Label:\n";
-
-        foreach (Product product in _products)
+        public string GetShippingLabel()
         {
-            label += $"{product.GetName()} - {product.GetProductId()}\n";
+            return $"Shipping Label:\n{_customer.GetName()}\n{_customer.GetAddress().GetAddress()}";
         }
-
-        return label;
     }
-
-    public string GetShippingLabel()
-    {
-        return $"Shipping Label:\n{_customer.GetName()}\n{_customer.GetAddress().GetAddress()}";
-    }
-}
