@@ -1,0 +1,4 @@
+550
+SimpleGoal|Read a book|100|True|UmVhZCBvbmUgYm9vaw==
+EternalGoal|Exercise daily|50|RXhlcmNpc2UgZXZlcnkgZGF5IGZvciAzMCBtaW51dGVz
+ChecklistGoal|Learn CSharp|50|5|5|100|UHJhY3RpY2UgQ1NoYXJwIGV2ZXJ5IGRheQ==
